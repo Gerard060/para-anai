@@ -1,0 +1,115 @@
+:root {
+    --color-bg: #f7d9d9;
+    --color-env: #ff8fa3;
+    --color-env-dark: #ff4d6d;
+    --color-text: #4a4a4a;
+}
+
+body {
+    background-color: var(--color-bg);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 400px;
+    height: 250px;
+    cursor: pointer;
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-env);
+    border-radius: 0 0 10px 10px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-top: 130px solid var(--color-env-dark);
+    border-left: 200px solid transparent;
+    border-right: 200px solid transparent;
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+}
+
+.letter {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    width: 360px;
+    height: 200px;
+    background: white;
+    padding: 20px;
+    z-index: 2;
+    transition: all 0.8s ease-in-out;
+    border-radius: 5px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-160px); 
+    height: 300px; /* Aumentado para que quepan los botones */
+    z-index: 5;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.text { font-family: 'Dancing Script', cursive; text-align: center; color: var(--color-text); }
+.text h2 { margin: 0; color: var(--color-env-dark); }
+.text p { font-size: 16px; margin: 10px 0; line-height: 1.3; }
+.pregunta { font-size: 19px; color: var(--color-env-dark); margin-top: 15px; }
+
+.buttons { display: flex; justify-content: center; gap: 15px; margin-top: 10px; }
+button { padding: 8px 18px; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+#btnSi { background: var(--color-env-dark); color: white; }
+#btnNo { background: #eee; position: relative; }
+
+.no-escapista { position: fixed !important; z-index: 9999; }
+
+/* Animaciones generales (Corazones y Flores) */
+.heart-anim, .flower-anim {
+    position: fixed;
+    top: -50px;
+    z-index: 1000;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.flower-trigger-button {
+    background-image: linear-gradient(135deg, #ff9a9e 10%, #fad0c4 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
